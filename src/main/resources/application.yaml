@@ -1,6 +1,9 @@
 spring:
   application:
     name: openai
+  output:
+    ansi:
+      enabled: ALWAYS
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
@@ -9,6 +12,18 @@ chat:
     model: gpt-5
     temperature: 0.7
     max-completion-tokens: 1000
+
+
+logging:
+  level:
+    root: INFO
+    org.springframework: INFO
+    org.springframework.ai.chat.client.advisor: DEBUG
+    com.ai.openai: DEBUG
+
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr([%thread]){blue} %clr(%-5level){green} %clr(%logger{36}){cyan} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
 
 server:
   port: 9090
